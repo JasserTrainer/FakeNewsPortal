@@ -1,0 +1,63 @@
+﻿@model Tuple<List<FakeNewsPortal.Models.NewDTO>,List<FakeNewsPortal.Models.Category>>;
+@{
+    var name = ViewBag.CategoryName;
+}
+<!-- Main News Slider End -->
+<!-- Featured News Slider Start -->
+<div class="container-fluid pt-5 mb-3">
+    <div class="container">
+        <div class="section-title">
+            <h4 class="m-0 text-uppercase font-weight-bold">@name News</h4>
+        </div>
+
+    </div>
+</div>
+<!-- Featured News Slider End -->
+<!-- News With Sidebar Start -->
+<div class="container-fluid" style="margin-top:5px;direction:ltr">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="row">
+                    <!--Medium Card-->
+                    @foreach (var item in Model.Item1)
+                    {
+                        <div class="col-lg-6">
+                            <div class="position-relative mb-3">
+                                <img class="img-fluid w-100" src="~/SiteAssets/img/news-700x435-1.jpg" style="object-fit: cover;">
+                                <div class="bg-white border border-top-0 p-4">
+                                    <div class="mb-2">
+                                        @if (@item.News.Classofocation.ClassificationId == 1)
+                                        {
+                                            <a class="badge badge-danger text-uppercase font-weight-semi-bold p-2 mr-2">May be Fake</a>
+                                        }
+                                        else
+                                        {
+                                            <a class="badge badge-success text-uppercase font-weight-semi-bold p-2 mr-2">Real News</a>
+                                        }
+                                        <a class="badge badge-primary text-uppercase font-weight-semi-bold p-2 mr-2">@item.News.Category.Name</a>
+                                        <a class="text-body" href=""><small>@item.News.News.PostedAt</small></a>
+                                    </div>
+                                    <a class="h4 d-block mb-3 text-secondary text-uppercase font-weight-bold" asp-action="NewsById" asp-route-id="@item.News.News.NewsId">@item.News.News.Title</a>
+                                    <p class="m-0">
+                                        @item.News.News.Description
+                                    </p>
+                                </div>
+                                <div class="d-flex justify-content-between bg-white border border-top-0 p-4">
+                                    <div class="d-flex align-items-center">
+                                        <img class="rounded-circle mr-2" src="~/SiteAssets/img/user.jpg" width="25" height="25" alt="">
+                                        <small>@item.News.User.FullName</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+
+                                        <small class="ml-3"><i class="far fa-comment mr-2"></i>@item.Comments.Count()</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

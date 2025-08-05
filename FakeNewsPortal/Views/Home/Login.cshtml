@@ -1,0 +1,43 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div class="container-fluid mt-5 pt-3" style="margin-top:5px;direction:ltr">
+    <div class="container">
+        <div class="row">
+            <div class="offset-2 col-lg-8">
+                <div class="section-title mb-0">
+                    <h4 class="m-0 text-uppercase font-weight-bold">سجل الدخول الى حسابك</h4>
+                </div>
+                  <br />
+                    <form asp-action="Login" method="post">
+                        <div class="form-row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                <input type="email" name="email" class="form-control p-4" placeholder="Your Email" required="required" />
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                <input type="password" pattern="^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!$%^&*-]).{8,}$" name="password" class="form-control p-4" placeholder="Your Password" required="required" />
+                                </div>
+                            </div>
+                        </div>
+                    <div class="text-center">
+                            <button class="btn btn-primary font-weight-semi-bold px-4 " style="height: 50px;"
+                                    type="submit">
+                                تسجيل الدخول
+                            </button>
+                            <br />
+                        <br />
+                            <a asp-action="Register" style="float:left">انشاء حساب جديد</a>
+                           
+                        </div>
+                    </form>
+                </div>
+            </div>
+           
+        </div>
+    </div>
+</div>

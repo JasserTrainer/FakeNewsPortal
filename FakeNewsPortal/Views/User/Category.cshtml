@@ -1,0 +1,23 @@
+﻿@model List<FakeNewsPortal.Models.Category>;
+@{
+    Layout = "_LayoutUser";
+}
+<div class="container" style="margin-top:5px;">
+    <div class="row">
+        @foreach (var category in Model)
+        {
+            <div class="col-3 card text-center" style="width: 18rem; margin:35px;">
+                <img class="card-img-top" src="~/images/sports.jpg" alt="Card image cap">
+                <div class="card-body">
+                    <h5 class="card-title">@category.Name</h5>
+                    <p class="card-text"></p>
+                    <a asp-action="GetNewsByCategory" asp-route-id="@category.CategoryId" class="btn btn-primary" style="align-content:center">Get New</a>
+                </div>
+            </div>
+        }
+    </div>
+
+
+</div>
+
+

@@ -1,0 +1,72 @@
+﻿@*
+For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@*
+For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div class="container-fluid mt-5 pt-3" style="margin-top:5px;direction:ltr">
+    <div class="container">
+        <div class="row">
+            <div class="offset-2 col-lg-8">
+                <div class="section-title mb-0">
+                    <h4 class="m-0 text-uppercase font-weight-bold">انشاء حسابك الان</h4>
+                </div>
+                <br />
+                <form asp-action="Register" method="post" enctype="multipart/form-data">
+                    <div class="form-row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="text" name="fullName" pattern="[A-Za-z]{4,}" class="form-control p-4" placeholder="Full Name"
+                                       required="required" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="text" name="phone" pattern="[0]{1}[7]{1}[7-9]{1}[0-9]{7}" class="form-control p-4" placeholder="Phone Number"
+                                       required="required" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="date" name="date" max="2005-1-1" class="form-control p-4" placeholder="Date"
+                                       required="required" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <input type="file" name="image" class="form-control p-4" placeholder="Images"
+                                       required="required" />
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <input type="email" name="email" class="form-control p-4" placeholder="Your Email"
+                                       required="required" />
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <input type="password" name="password" class="form-control p-4" placeholder="Your Password"
+                                       required="required" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button class="btn btn-primary font-weight-semi-bold px-4 " style="height: 50px;" type="submit">
+                            Create Account
+                        </button>
+                        <br />
+                        <br />
+                        <a asp-action="Login" style="float:left">هل لديك حساب بالفعل</a>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
